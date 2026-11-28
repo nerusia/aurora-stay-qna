@@ -12,7 +12,8 @@ from rag_utils import retrieve, rag
 # Configuration
 # ---------------------------------------------------------
 
-EMBED_MODEL = "HarishMaths/Hotel-Policy-Embedding"
+#EMBED_MODEL = "HarishMaths/Hotel-Policy-Embedding"
+EMBED_MODEL = "BAAI/bge-base-en-v1.5" #Neelesh`s comment - updated model`
 VECTORSTORE_PATH = "faiss_index"
 
 
@@ -83,7 +84,7 @@ def relevant_chunks():
 
     # Extract parameters
     query = data["query"]
-    k = data.get("k", 5)
+    k = data.get("k", 3)
 
     # Retrieve relevant chunks
     chunks = retrieve(
